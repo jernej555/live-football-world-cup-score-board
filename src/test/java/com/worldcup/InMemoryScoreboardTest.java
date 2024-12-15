@@ -61,6 +61,28 @@ class InMemoryScoreboardTest {
   }
 
   @Test
+  public void givenMultipleMatches_whenGettingSummary_thenMatchesAreSortedByScore_provided_example() {
+    scoreboard.startMatch("Mexico", "Canada");
+    scoreboard.startMatch("Spain", "Brazil");
+    scoreboard.startMatch("Germany", "France");
+    scoreboard.startMatch("Uruguay", "Italy");
+    scoreboard.startMatch("Argentina", "Australia");
+
+    scoreboard.updateScore("Mexico", 0, 5);
+    scoreboard.updateScore("Spain", 10, 2);
+    scoreboard.updateScore("Germany", 2, 2);
+    scoreboard.updateScore("Uruguay", 6, 6);
+    scoreboard.updateScore("Argentina", 3, 1);
+
+    List<Match> summary = scoreboard.getSummary();
+    assertEquals("Uruguay", summary.get(0).getHomeTeam());
+    assertEquals("Spain", summary.get(1).getHomeTeam());
+    assertEquals("Mexico", summary.get(2).getHomeTeam());
+    assertEquals("Argentina", summary.get(3).getHomeTeam());
+    assertEquals("Germany", summary.get(4).getHomeTeam());
+  }
+
+  @Test
   public void givenMatchesWithSameScore_whenGettingSummary_thenMatchesAreSortedByRecency() {
     scoreboard.startMatch("Slovenia", "Austria");
     scoreboard.startMatch("San Marino", "Romania");

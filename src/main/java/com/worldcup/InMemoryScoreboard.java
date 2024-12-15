@@ -43,11 +43,27 @@ public class InMemoryScoreboard implements Scoreboard {
 
   @Override
   public void finishMatch(String homeTeam) {
-
+    lock.writeLock().lock();
+    try {
+      matches.removeIf(match -> match.getHomeTeam().equals(homeTeam));
+    } finally {
+      lock.writeLock().unlock();
+    }
   }
 
   @Override
   public List<Match> getSummary() {
-    return null;
+    lock.readLock().lock();
+    try {
+      List<Match> sortedMatches = new ArrayList<>(matches);
+      sortedMatches.sort((m1, m2) -> {
+        int scoreComparison = Integer.compare(m2.getTotalScore(), m1.getTotalScore());
+        if (scoreComparison != 0) return scoreComparison;
+        return Long.compare(m2.getStartTime(), m1.getStartTime());
+      });
+      return sortedMatches;
+    } finally {
+      lock.readLock().unlock();
+    }
   }
 }
