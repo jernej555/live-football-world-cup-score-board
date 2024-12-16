@@ -60,6 +60,18 @@ Run the tests:
 ```bash
 mvn test
 ```
+
+Usage example
+```
+Scoreboard scoreboard = new InMemoryScoreboard();
+scoreboard.startMatch("Team A", "Team B");
+scoreboard.updateScore("Team A", 2, 1);
+List<Match> summary = scoreboard.getSummary();
+summary.forEach(match -> 
+    System.out.println(match.getHomeTeam() + " " + match.getHomeScore() + 
+                       " - " + match.getAwayScore() + " " + match.getAwayTeam()));
+
+```
 # Code Coverage
 
 **Code Coverage**: 97%

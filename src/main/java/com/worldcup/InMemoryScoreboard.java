@@ -12,6 +12,12 @@ public class InMemoryScoreboard implements Scoreboard {
   private final List<Match> matches = new ArrayList<>();
   private final ReadWriteLock lock = new ReentrantReadWriteLock();
 
+  /**
+   * Starts a new match with the given teams.
+   * @param homeTeam  the name of the home team.
+   * @param awayTeam the name of the away team.
+   * @throws ScoreboardException if one or both teams are already playing a match or if the team names are invalid.
+   */
   @Override
   public void startMatch(String homeTeam, String awayTeam) {
     lock.writeLock().lock();
@@ -28,6 +34,13 @@ public class InMemoryScoreboard implements Scoreboard {
     }
   }
 
+  /**
+   * Updates the score of the match with the given home team.
+   * @param homeTeam the name of the home team.
+   * @param homeScore the new score for the home team.
+   * @param awayScore the new score for the away team.
+   * @throws ScoreboardException if match is not found or any of provided scores are invalid
+   */
   @Override
   public void updateScore(String homeTeam, int homeScore, int awayScore) {
     lock.writeLock().lock();
@@ -44,6 +57,10 @@ public class InMemoryScoreboard implements Scoreboard {
     }
   }
 
+  /**
+   * Removes the match with the given home team from the scoreboard (if match exists).
+   * @param homeTeam the name of the home team.
+   */
   @Override
   public void finishMatch(String homeTeam) {
     lock.writeLock().lock();
@@ -54,6 +71,10 @@ public class InMemoryScoreboard implements Scoreboard {
     }
   }
 
+  /**
+   * Returns list of ongoing games with their scores
+   * @return List of ongoing games
+   */
   @Override
   public List<Match> getSummary() {
     lock.readLock().lock();

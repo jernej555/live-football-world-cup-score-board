@@ -14,7 +14,7 @@ public class Match {
   public Match(String homeTeam, String awayTeam) {
     if (homeTeam == null || awayTeam == null || homeTeam.isEmpty() || awayTeam.isEmpty()) {
       throw new ScoreboardException(ErrorCode.ILLEGAL_TEAM_NAME,
-          "One or both teams are already playing a match");
+          "Team names cannot be null or empty");
     }
     this.homeTeam = homeTeam;
     this.awayTeam = awayTeam;
