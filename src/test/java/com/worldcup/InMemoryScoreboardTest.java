@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.worldcup.exception.ScoreboardException;
+import com.worldcup.exception.ScoreboardException.ErrorCode;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -99,44 +101,42 @@ class InMemoryScoreboardTest {
   public void givenTeamAlreadyPlaying_whenStartingMatch_thenThrowsException() {
     scoreboard.startMatch("Slovenia", "Austria");
 
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> scoreboard.startMatch("Slovenia", "San Marino"));
-    assertEquals("One or both teams are already playing a match", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("Slovenia", "San Marino"));
+    assertEquals(ErrorCode.TEAM_ALREADY_PLAYING, exception.getErrorCode());
   }
 
   @Test
   public void givenHomeTeamAlreadyPlaying_whenStartingMatch_thenThrowsException() {
     scoreboard.startMatch("Slovenia", "Austria");
 
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> scoreboard.startMatch("Austria", "Slovenia"));
-    assertEquals("One or both teams are already playing a match", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("Austria", "Slovenia"));
+    assertEquals(ErrorCode.TEAM_ALREADY_PLAYING, exception.getErrorCode());
   }
 
   @Test
   public void givenNonExistentMatch_whenUpdatingScore_thenThrowsException() {
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> scoreboard.updateScore("Nonexistent Team", 2, 2));
-    assertEquals("Match not found", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.updateScore("Nonexistent Team", 2, 2));
+    assertEquals(ErrorCode.MATCH_NOT_FOUND, exception.getMessage());
   }
 
   @Test
   public void givenNegativeScores_whenUpdatingScore_thenThrowsException() {
     scoreboard.startMatch("Slovenia", "Austria");
 
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> scoreboard.updateScore("Slovenia", -1, -2));
-    assertEquals("Scores cannot be negative", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.updateScore("Slovenia", -1, -2));
+    assertEquals(ErrorCode.ILLEGAL_SCORE, exception.getErrorCode());
   }
 
   @Test
   public void givenEmptyTeamName_whenStartingMatch_thenThrowsException() {
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> scoreboard.startMatch("", "Austria"));
-    assertEquals("Team names cannot be null or empty", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("", "Austria"));
+    assertEquals(ErrorCode.ILLEGAL_TEAM_NAME, exception.getErrorCode());
   }
 
   @Test
   public void givenNullTeamName_whenStartingMatch_thenThrowsException() {
-    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-      scoreboard.startMatch(null, "Austria");
-    });
-    assertEquals("Team names cannot be null or empty", exception.getMessage());
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch(null, "Austria"));
+    assertEquals(ErrorCode.ILLEGAL_TEAM_NAME, exception.getMessage());
   }
 
   @Test
