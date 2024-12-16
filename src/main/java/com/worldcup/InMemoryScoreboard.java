@@ -1,11 +1,14 @@
 package com.worldcup;
 
+import com.worldcup.exception.ScoreboardException;
+import com.worldcup.exception.ScoreboardException.ErrorCode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class InMemoryScoreboard implements Scoreboard {
+
   private final List<Match> matches = new ArrayList<>();
   private final ReadWriteLock lock = new ReentrantReadWriteLock();
 
@@ -16,7 +19,8 @@ public class InMemoryScoreboard implements Scoreboard {
       for (Match match : matches) {
         if (match.getHomeTeam().equals(homeTeam) || match.getAwayTeam().equals(homeTeam) ||
             match.getHomeTeam().equals(awayTeam) || match.getAwayTeam().equals(awayTeam)) {
-          throw new IllegalArgumentException("One or both teams are already playing a match");
+          throw new ScoreboardException(ErrorCode.TEAM_ALREADY_PLAYING,
+              "One or both teams are already playing a match");
         }
       }
       matches.add(new Match(homeTeam, awayTeam));
@@ -35,7 +39,7 @@ public class InMemoryScoreboard implements Scoreboard {
           return;
         }
       }
-      throw new IllegalArgumentException("Match not found");
+      throw new ScoreboardException(ErrorCode.MATCH_NOT_FOUND, "Match not found");
     } finally {
       lock.writeLock().unlock();
     }
@@ -58,7 +62,9 @@ public class InMemoryScoreboard implements Scoreboard {
       List<Match> sortedMatches = new ArrayList<>(matches);
       sortedMatches.sort((m1, m2) -> {
         int scoreComparison = Integer.compare(m2.getTotalScore(), m1.getTotalScore());
-        if (scoreComparison != 0) return scoreComparison;
+        if (scoreComparison != 0) {
+          return scoreComparison;
+        }
         return Long.compare(m2.getStartTime(), m1.getStartTime());
       });
       return sortedMatches;

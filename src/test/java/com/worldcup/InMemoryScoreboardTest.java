@@ -116,7 +116,7 @@ class InMemoryScoreboardTest {
   @Test
   public void givenNonExistentMatch_whenUpdatingScore_thenThrowsException() {
     ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.updateScore("Nonexistent Team", 2, 2));
-    assertEquals(ErrorCode.MATCH_NOT_FOUND, exception.getMessage());
+    assertEquals(ErrorCode.MATCH_NOT_FOUND, exception.getErrorCode());
   }
 
   @Test
@@ -136,7 +136,7 @@ class InMemoryScoreboardTest {
   @Test
   public void givenNullTeamName_whenStartingMatch_thenThrowsException() {
     ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch(null, "Austria"));
-    assertEquals(ErrorCode.ILLEGAL_TEAM_NAME, exception.getMessage());
+    assertEquals(ErrorCode.ILLEGAL_TEAM_NAME, exception.getErrorCode());
   }
 
   @Test

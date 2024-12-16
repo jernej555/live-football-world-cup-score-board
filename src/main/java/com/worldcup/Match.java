@@ -1,6 +1,10 @@
 package com.worldcup;
 
+import com.worldcup.exception.ScoreboardException;
+import com.worldcup.exception.ScoreboardException.ErrorCode;
+
 public class Match {
+
   private final String homeTeam;
   private final String awayTeam;
   private int homeScore;
@@ -9,7 +13,8 @@ public class Match {
 
   public Match(String homeTeam, String awayTeam) {
     if (homeTeam == null || awayTeam == null || homeTeam.isEmpty() || awayTeam.isEmpty()) {
-      throw new IllegalArgumentException("Team names cannot be null or empty");
+      throw new ScoreboardException(ErrorCode.ILLEGAL_TEAM_NAME,
+          "One or both teams are already playing a match");
     }
     this.homeTeam = homeTeam;
     this.awayTeam = awayTeam;
@@ -44,7 +49,7 @@ public class Match {
 
   public void updateScore(int homeScore, int awayScore) {
     if (homeScore < 0 || awayScore < 0) {
-      throw new IllegalArgumentException("Scores cannot be negative");
+      throw new ScoreboardException(ErrorCode.ILLEGAL_SCORE, "Scores cannot be negative");
     }
     this.homeScore = homeScore;
     this.awayScore = awayScore;
