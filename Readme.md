@@ -46,18 +46,25 @@ This project implements a simple Scoreboard System for managing ongoing matches 
 ### Steps
 
 Clone the repository:
-```
+```bash
 git clone https://github.com/jernej555/live-football-world-cup-score-board.git
 cd live-football-world-cup-score-board
 ```
 
 Build the project:
-```
+```bash
 mvn clean install
 ```
 
 Run the tests:
-```
+```bash
 mvn test
 ```
+# Code Coverage
 
+**Code Coverage**: 97%
+
+JaCoCo was used to measure code coverage. Reports can be generated locally by running:
+```bash
+mvn clean verify
+```
