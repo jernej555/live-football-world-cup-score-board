@@ -28,7 +28,3 @@ jobs:
             ${{ runner.os }}-maven-
       - name: Build and Test with Maven
         run: mvn clean verify
-      - name: Code Coverage Report
-        run: |
-          echo "JaCoCo Code Coverage Summary:"
-          grep -A 5 "Coverage Report" target/site/jacoco/index.html
