@@ -17,8 +17,7 @@ public class InMemoryScoreboard implements Scoreboard {
     lock.writeLock().lock();
     try {
       for (Match match : matches) {
-        if (match.getHomeTeam().equals(homeTeam) || match.getAwayTeam().equals(homeTeam) ||
-            match.getHomeTeam().equals(awayTeam) || match.getAwayTeam().equals(awayTeam)) {
+        if (match.isTeamPlaying(homeTeam) || match.isTeamPlaying(awayTeam)) {
           throw new ScoreboardException(ErrorCode.TEAM_ALREADY_PLAYING,
               "One or both teams are already playing a match");
         }
@@ -34,7 +33,7 @@ public class InMemoryScoreboard implements Scoreboard {
     lock.writeLock().lock();
     try {
       for (Match match : matches) {
-        if (match.getHomeTeam().equals(homeTeam)) {
+        if (match.doesMatchExists(homeTeam)) {
           match.updateScore(homeScore, awayScore);
           return;
         }

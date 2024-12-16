@@ -55,4 +55,12 @@ public class Match {
     this.awayScore = awayScore;
   }
 
+  public boolean isTeamPlaying(String team) {
+    return homeTeam.equals(team) || awayTeam.equals(team);
+  }
+
+  public boolean doesMatchExists(String team) {
+    return homeTeam.equals(team);
+  }
+
 }
