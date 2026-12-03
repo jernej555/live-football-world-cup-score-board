@@ -49,6 +49,15 @@ class InMemoryScoreboardTest {
 
     assertTrue(scoreboard.getSummary().isEmpty());
   }
+
+  @Test
+  public void givenEqualButDistinctStringInstances_whenFinishingMatch_thenMatchIsRemoved() {
+    scoreboard.startMatch(new String("Slovenia"), new String("Austria"));
+    scoreboard.finishMatch(new String("Slovenia"));
+
+    assertTrue(scoreboard.getSummary().isEmpty());
+  }
+
   @Test
   public void givenMultipleMatches_whenGettingSummary_thenMatchesAreSortedByScore() {
     scoreboard.startMatch("Slovenia", "Austria");
