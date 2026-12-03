@@ -48,7 +48,7 @@ public class Match {
   }
 
   public void updateScore(int homeScore, int awayScore) {
-    if (homeScore < 0 && awayScore < 0) {
+    if (homeScore < 0 || awayScore < 0) {
       throw new ScoreboardException(ErrorCode.ILLEGAL_SCORE, "Scores cannot be negative");
     }
     this.homeScore = homeScore;

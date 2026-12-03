@@ -128,6 +128,32 @@ class InMemoryScoreboardTest {
   }
 
   @Test
+  public void givenNegativeHomeScoreOnly_whenUpdatingScore_thenThrowsAndKeepsPreviousScore() {
+    scoreboard.startMatch("Slovenia", "Austria");
+    scoreboard.updateScore("Slovenia", 1, 1);
+
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.updateScore("Slovenia", -1, 2));
+    assertEquals(ErrorCode.ILLEGAL_SCORE, exception.getErrorCode());
+
+    Match match = scoreboard.getSummary().getFirst();
+    assertEquals(1, match.getHomeScore());
+    assertEquals(1, match.getAwayScore());
+  }
+
+  @Test
+  public void givenNegativeAwayScoreOnly_whenUpdatingScore_thenThrowsAndKeepsPreviousScore() {
+    scoreboard.startMatch("Slovenia", "Austria");
+    scoreboard.updateScore("Slovenia", 1, 1);
+
+    ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.updateScore("Slovenia", 2, -1));
+    assertEquals(ErrorCode.ILLEGAL_SCORE, exception.getErrorCode());
+
+    Match match = scoreboard.getSummary().getFirst();
+    assertEquals(1, match.getHomeScore());
+    assertEquals(1, match.getAwayScore());
+  }
+
+  @Test
   public void givenEmptyTeamName_whenStartingMatch_thenThrowsException() {
     ScoreboardException exception = assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("", "Austria"));
     assertEquals(ErrorCode.ILLEGAL_TEAM_NAME, exception.getErrorCode());
