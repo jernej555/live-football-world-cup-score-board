@@ -85,7 +85,7 @@ public class InMemoryScoreboard implements Scoreboard {
         if (scoreComparison != 0) {
           return scoreComparison;
         }
-        return Long.compare(m1.getStartTime(), m2.getStartTime());
+        return Long.compare(m2.getStartTime(), m1.getStartTime());
       });
       return sortedMatches;
     } finally {
