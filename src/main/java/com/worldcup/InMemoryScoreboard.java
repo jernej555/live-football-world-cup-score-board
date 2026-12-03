@@ -65,7 +65,7 @@ public class InMemoryScoreboard implements Scoreboard {
   public void finishMatch(String homeTeam) {
     lock.writeLock().lock();
     try {
-      matches.removeIf(match -> match.getHomeTeam() == homeTeam);
+      matches.removeIf(match -> match.doesMatchExists(homeTeam));
     } finally {
       lock.writeLock().unlock();
     }
